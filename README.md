@@ -26,6 +26,18 @@ python-richtlinien 1.2.0.
 - **Integrität**: Jeder Upload sendet `Content-MD5`; der Server weist verfälschte Daten ab.
   Dateien, die sich während des Uploads ändern, werden erkannt und nicht halb übernommen.
 
+## Systemvoraussetzungen
+
+**Zum Benutzen**
+
+- Windows 10/11, macOS oder Linux
+- Python 3.11 oder neuer
+- Zugang zu einem S3-Bucket (Endpunkt, Access Key, Secret Key)
+
+**Zum Entwickeln**
+
+- zusätzlich die Pakete aus [requirements-dev.txt](requirements-dev.txt)
+
 ## Einrichtung und Start – Betriebssystem wählen
 
 Die Abschnitte sind jeweils vollständig. Lies nur den für dein System:
@@ -939,7 +951,7 @@ Paket bauen (Wheel unter `dist/`):
 - [docs/lernen.md](docs/lernen.md) – Lern-Dokumentation: der Code Schritt für Schritt erklärt
 - [CHANGELOG.md](CHANGELOG.md)
 
-## Lizenzen der Abhängigkeiten
+## Abhängigkeiten
 
 | Paket | Lizenz | Verwendung |
 |---|---|---|
@@ -947,5 +959,20 @@ Paket bauen (Wheel unter `dist/`):
 | pytest, pytest-cov | MIT | Entwicklung |
 | moto | Apache-2.0 | Entwicklung |
 | ruff, mypy | MIT | Entwicklung |
+
+Versionen: [requirements.txt](requirements.txt) und [requirements-dev.txt](requirements-dev.txt).
+
+## Änderungsprotokoll
+
+Alle Versionen, älteste zuerst; Einzelheiten im [CHANGELOG](CHANGELOG.md).
+
+| Version | Datum | Änderung |
+|---|---|---|
+| 0.1.0 | 2026-11-19 | Befehl `test`: Verbindungstest (Anmeldung, Bucket, Lese-, optional Schreib-/Löschrecht); Befehl `hochladen`: rekursiver Upload mit Präfix, Multipart oberhalb einer Schwelle, automatische Teilgröße, parallele Dateien und Teile |
+| 0.2.0 | 2026-11-19 | Option `--ohne-teilung`: Teilung großer Dateien abschaltbar; jede Datei als ein `PutObject` (höchstens 5 GiB); MIT-Lizenz; Spiegelung nach GitHub (github.com/Weitenbummler/s3-uploader), Hinweis im README |
+| 0.2.1 | 2026-11-19 | Windows: Strg+C bricht einen Lauf sofort ab, statt bis zum Ende der aktuellen Datei zu warten; Windows: Fortschrittszeile in der klassischen Konsole; Zeile wird auf die Fensterbreite gekürzt |
+| 0.3.0 | 2026-11-19 | Option `--ca-zertifikat DATEI` für selbst signierte oder firmeneigene Zertifikate; README-Abschnitte W12, M12, L12 zum Besorgen und Exportieren der Datei je Betriebssystem |
+| 0.3.1 | 2026-11-19 | `--ca-zertifikat` prüft die Datei beim Start und nennt die Abhilfe für binäre (DER), doppelt kodierte (`[X509] PEM lib`), als UTF-16 gespeicherte, beschädigte Dateien und Dateien ohne Zertifikat |
+| 0.4.0 | 2026-11-19 | Verbindungstest grenzt die Ursache ein: Verbindung und Zertifikat, Uhrzeit, Access Key unbekannt, Passwort falsch, Region, Bucket, Lese-, Schreib- und Löschrecht – jeweils mit Abhilfe |
 
 s3-uploader stammt von Oliver Tesch und steht unter der [MIT-Lizenz](LICENSE).
